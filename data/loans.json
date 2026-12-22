@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "equipment_id": 1,
+    "tourist_id": 1,
+    "loan_date": "2030-06-15",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "equipment_id": 2,
+    "tourist_id": 2,
+    "loan_date": "2030-06-15",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "equipment_id": 3,
+    "tourist_id": 3,
+    "loan_date": "2030-06-15",
+    "status": "cancelled"
+  },
+  {
+    "id": 4,
+    "equipment_id": 4,
+    "tourist_id": 4,
+    "loan_date": "2030-06-15",
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "equipment_id": 5,
+    "tourist_id": 1,
+    "loan_date": "2030-06-15",
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "equipment_id": 6,
+    "tourist_id": 2,
+    "loan_date": "2030-06-15",
+    "status": "completed"
+  },
+  {
+    "id": 7,
+    "equipment_id": 7,
+    "tourist_id": 3,
+    "loan_date": "2030-06-15",
+    "status": "active"
+  },
+  {
+    "id": 8,
+    "equipment_id": 1,
+    "tourist_id": 4,
+    "loan_date": "2030-06-16",
+    "status": "active"
+  },
+  {
+    "id": 9,
+    "equipment_id": 2,
+    "tourist_id": 1,
+    "loan_date": "2030-06-16",
+    "status": "cancelled"
+  },
+  {
+    "id": 10,
+    "equipment_id": 3,
+    "tourist_id": 2,
+    "loan_date": "2030-06-16",
+    "status": "active"
+  },
+  {
+    "id": 11,
+    "equipment_id": 4,
+    "tourist_id": 3,
+    "loan_date": "2030-06-16",
+    "status": "active"
+  },
+  {
+    "id": 12,
+    "equipment_id": 5,
+    "tourist_id": 4,
+    "loan_date": "2030-06-16",
+    "status": "completed"
+  },
+  {
+    "id": 13,
+    "equipment_id": 6,
+    "tourist_id": 1,
+    "loan_date": "2030-06-16",
+    "status": "active"
+  },
+  {
+    "id": 14,
+    "equipment_id": 7,
+    "tourist_id": 2,
+    "loan_date": "2030-06-16",
+    "status": "active"
+  }
+]

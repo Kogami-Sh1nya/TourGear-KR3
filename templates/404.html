@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Страница не найдена{% endblock %}
+{% block content %}<h1>Страница не найдена</h1><p>Ошибка 404. Проверьте адрес.</p>
+<a class="button" href="{% url 'homepage:index' %}">На главную</a>{% endblock %}

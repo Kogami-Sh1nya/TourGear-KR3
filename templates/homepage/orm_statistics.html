@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Статистика{% endblock %}
+{% block content %}<h1>Статистика снаряжения</h1><p>Исправных экземпляров: {{ usable_count }}</p><div class="cards">
+<div class="card">Экземпляров <h2>{{ totals.count }}</h2></div>
+<div class="card">Общая масса <h2>{{ totals.weight|default:0 }} г</h2></div>
+<div class="card">Средняя цена <h2>{{ totals.average|floatformat:2 }} руб.</h2></div>
+<div class="card">Активных выдач <h2>{{ active_count }}</h2></div></div>
+<section class="panel"><h2>Выдачи по статусам</h2>{% for row in statuses %}<p>{{ row.status }}: {{ row.total }}</p>{% empty %}<p>Нет данных</p>{% endfor %}</section>
+<section class="panel"><h2>Активные выдачи по экземплярам</h2>{% for item in items %}<p>{{ item.name }}: {{ item.active_count }}</p>{% endfor %}</section>
+<section class="panel"><h2>Легкое исправное снаряжение</h2>{% for item in light %}<p>{{ item.name }} · {{ item.weight_grams }} г</p>{% empty %}<p>Нет данных</p>{% endfor %}</section>
+<section class="panel"><h2>Туристы с двумя и более выдачами</h2>{% for person in people %}<p>{{ person.name }}: {{ person.total }}</p>{% endfor %}</section>
+<details class="panel"><summary>Дополнительные запросы ORM</summary>
+<p>Цена от {{ totals.minimum }} до {{ totals.maximum }} руб. Выдач на имя Анна: {{ named_count }}.</p>
+<h2>Поиск инвентарного номера TG</h2>{% for item in codes %}<p>{{ item.inventory_code }}</p>{% endfor %}
+<h2>Первые три по цене</h2>{% for item in price_order %}<p>{{ item.name }}: {{ item.daily_price }}</p>{% endfor %}
+<h2>Первые три по туристу и дате</h2>{% for loan in person_order %}<p>{{ loan.tourist.name }}: {{ loan.loan_date }}</p>{% endfor %}
+<h2>Каталог values</h2>{% for row in fields %}<p>{{ row.inventory_code }}: {{ row.name }} · {{ row.daily_price }}</p>{% endfor %}
+</details>{% endblock %}

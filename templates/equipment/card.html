@@ -1,0 +1,4 @@
+<article class="card"><h2><a href="{{ item.get_absolute_url }}">{{ item.name }}</a></h2>
+<p class="muted">{{ item.inventory_code|upper }} · {{ item.weight_grams }} г</p>
+<p>{{ item.price_label }}</p>
+<span class="badge">{{ item.status_label }}</span></article>

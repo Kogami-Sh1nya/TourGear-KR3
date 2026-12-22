@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Выдача {{ loan.id }}{% endblock %}
+{% block content %}<a href="{% url 'loans:list' %}">← Выдачи</a><h1>Выдача {{ loan.id }}</h1>
+<div class="panel"><p><a href="{% url 'equipment:detail' loan.equipment.id %}">{{ loan.equipment.name }}</a></p>
+<p>Турист: {{ loan.tourist.name }} · {{ loan.tourist.email|default:'Email не указан' }}</p>
+<p>Дата: {{ loan.loan_date }}</p>{% include 'loans/status.html' %}</div>
+<div class="actions"><a class="button secondary" href="{% url 'loans:edit' loan.id %}">Редактировать</a>
+{% if loan.status == 'active' %}<form method="post" action="{% url 'loans:cancel' loan.id %}" data-confirm="Отменить выдачу?">{% csrf_token %}<button class="danger">Отменить</button></form>
+<form method="post" action="{% url 'loans:complete' loan.id %}">{% csrf_token %}<button>Завершить</button></form>{% endif %}</div>{% endblock %}

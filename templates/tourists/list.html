@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Туристы{% endblock %}
+{% block content %}<h1>Туристы</h1><p><a class="button" href="{% url 'tourists:create' %}">Добавить туриста</a></p>
+<div class="cards">{% for person in people %}<article class="card"><h2>{{ person.name }}</h2><p>{{ person.email }}</p><a href="{% url 'tourists:edit' person.id %}">Редактировать</a></article>{% empty %}<p>Туристы не добавлены.</p>{% endfor %}</div>{% endblock %}

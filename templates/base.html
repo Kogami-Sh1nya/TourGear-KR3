@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Главная{% endblock %} · TourGear</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/app.js' %}" defer></script></head>
+<body>{% include 'includes/nav.html' %}<main>
+{% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main>
+<footer>{{ project_name }} · Активных выдач: {{ active_loan_count }}</footer></body></html>

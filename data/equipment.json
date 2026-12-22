@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Палатка двухместная",
+    "inventory_code": "TG-001",
+    "weight_grams": 2600,
+    "daily_price": 500,
+    "is_usable": true
+  },
+  {
+    "id": 2,
+    "name": "Рюкзак 70 литров",
+    "inventory_code": "TG-002",
+    "weight_grams": 1900,
+    "daily_price": 250,
+    "is_usable": true
+  },
+  {
+    "id": 3,
+    "name": "Спальный мешок",
+    "inventory_code": "TG-003",
+    "weight_grams": 1400,
+    "daily_price": 180,
+    "is_usable": true
+  },
+  {
+    "id": 4,
+    "name": "Коврик туристический",
+    "inventory_code": "TG-004",
+    "weight_grams": 450,
+    "daily_price": 80,
+    "is_usable": true
+  },
+  {
+    "id": 5,
+    "name": "Горелка газовая",
+    "inventory_code": "TG-005",
+    "weight_grams": 320,
+    "daily_price": 150,
+    "is_usable": true
+  },
+  {
+    "id": 6,
+    "name": "Треккинговые палки",
+    "inventory_code": "TG-006",
+    "weight_grams": 520,
+    "daily_price": 120,
+    "is_usable": true
+  },
+  {
+    "id": 7,
+    "name": "Фонарь налобный",
+    "inventory_code": "TG-007",
+    "weight_grams": 90,
+    "daily_price": 60,
+    "is_usable": true
+  },
+  {
+    "id": 8,
+    "name": "Палатка четырехместная",
+    "inventory_code": "TG-008",
+    "weight_grams": 4800,
+    "daily_price": 800,
+    "is_usable": false
+  }
+]

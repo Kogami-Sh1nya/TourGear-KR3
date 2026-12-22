@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Снаряжение{% endblock %}
+{% block content %}<h1>Снаряжение</h1><p><a class="button" href="{% url 'equipment:create' %}">Добавить снаряжение</a></p><form method="get" class="filters"><label>Поиск <input name="q" value="{{ q }}"></label><button>Найти</button></form><div class="cards">
+{% for item in items %}{% include 'equipment/card.html' %}
+{% empty %}<p>Снаряжение не найдено.</p>{% endfor %}</div>{% endblock %}

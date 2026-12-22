@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Выдачи{% endblock %}
+{% block content %}<h1>Выдачи</h1>
+<p><a class="button" href="{% url 'loans:create' %}">Новая выдача</a></p>
+<form method="get" class="filters" novalidate>{{ form.non_field_errors }}
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+<button>Применить</button><a href="{% url 'loans:list' %}">Сбросить</a></form>
+<div class="table-scroll"><table>
+<thead><tr><th>Дата</th><th>Снаряжение</th><th>Турист</th><th>Статус</th></tr></thead><tbody>
+{% for loan in records %}<tr><td><a href="{% url 'loans:detail' loan.id %}">{{ loan.loan_date }}</a></td>
+<td>{{ loan.equipment.name }}</td><td>{{ loan.tourist.name }}</td><td>{% include 'loans/status.html' %}</td></tr>
+{% empty %}<tr><td colspan="4">Выдачи не найдены.</td></tr>{% endfor %}</tbody></table></div>{% include 'includes/pagination.html' %}{% endblock %}

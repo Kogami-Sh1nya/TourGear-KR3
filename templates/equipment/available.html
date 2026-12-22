@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Доступное снаряжение{% endblock %}
+{% block content %}<h1>Доступное снаряжение</h1>
+<form class="filters" method="get"><label>Дата <input type="date" name="date" value="{{ day }}"></label><button>Проверить</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="cards">{% for item in items %}{% include 'equipment/card.html' %}
+{% empty %}<p>Доступные экземпляры не найдены.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}{{ item.name }}{% endblock %}
+{% block content %}<a href="{% url 'equipment:list' %}">← Снаряжение</a><h1>{{ item.name }}</h1><p><a class="button secondary" href="{% url 'equipment:edit' item.id %}">Редактировать</a></p>{% if item.image %}<img class="equipment-photo" src="{{ item.image.url }}" alt="{{ item.name }}">{% endif %}
+<div class="panel"><p>Инвентарный номер: {{ item.inventory_code }}</p>
+<p>Масса: {{ item.weight_grams }} г</p><p>Стоимость: {{ item.price_label }}</p>
+<p>{{ item.status_label }}</p></div><section class="panel"><h2>История выдач</h2>{% for loan in history %}<p><a href="{% url 'loans:detail' loan.pk %}">{{ loan.loan_date }} · {{ loan.tourist.name }}</a> {% include 'loans/status.html' %}</p>{% empty %}<p>Выдач пока нет</p>{% endfor %}</section>{% endblock %}

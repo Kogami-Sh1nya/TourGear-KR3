@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Статистика{% endblock %}
+{% block content %}<h1>Статистика и SQL запросы</h1>
+{% for report in reports %}<section class="panel"><h2>{{ report.title }}</h2><div class="table-scroll"><table><thead><tr>{% for column in report.columns %}<th>{{ column }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in report.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td>Нет данных</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}{% endblock %}

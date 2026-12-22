@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Главная{% endblock %}
+{% block content %}<section class="hero"><div>
+<p class="muted">Инвентарь туристического клуба</p><h1>Снаряжение под контролем</h1>
+<p>Экземпляры, туристы и выдачи на календарную дату в одном месте.</p>
+<a class="button" href="{% url 'equipment:list' %}">Открыть снаряжение</a></div>
+<img src="{% static 'img/camp.svg' %}" alt="Палатка у гор"></section>
+<div class="cards"><div class="card"><h2>{{ equipment_count }}</h2>Экземпляров</div>
+<div class="card"><h2>{{ tourist_count }}</h2>Туристов</div>
+<div class="card"><h2>{{ loan_count }}</h2>Выдач</div></div><section class="panel"><h2>Последние выдачи</h2>{% for loan in recent %}<p><a href="{% url 'loans:detail' loan.pk %}">{{ loan.equipment.name }} · {{ loan.loan_date }}</a></p>{% empty %}<p>Выдач пока нет</p>{% endfor %}</section>{% endblock %}
